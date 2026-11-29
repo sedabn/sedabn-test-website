@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sedabn-website
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: production.env.sedabn.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: sedabn-website
+                port:
+                  number: 80
