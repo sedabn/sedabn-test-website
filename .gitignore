@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/results/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+cypress.env.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Test reports
+reports/
+coverage/
