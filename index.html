@@ -1,102 +1,99 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>sedabn.</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+      * {
+        box-sizing: border-box;
+      }
 
-        body {
-            margin: 0;
-            background: #f5f2eb;
-            color: #252820;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: 40px 8%;
-        }
+      body {
+        margin: 0;
+        background: #f5f2eb;
+        color: #252820;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 8%;
+      }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-        }
+      header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+      }
 
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 60px 0;
-        }
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 60px 0;
+      }
 
-        .eyebrow {
-            font-size: 12px;
-            letter-spacing: 3px;
-            color: #66745b;
-        }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #66745b;
+      }
 
-        h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(45px, 8vw, 100px);
-            font-weight: normal;
-            line-height: 1.1;
-            margin: 25px 0;
-        }
+      h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(45px, 8vw, 100px);
+        font-weight: normal;
+        line-height: 1.1;
+        margin: 25px 0;
+      }
 
-        p {
-            color: #686b62;
-            font-size: 18px;
-            line-height: 1.7;
-            max-width: 460px;
-        }
+      p {
+        color: #686b62;
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 460px;
+      }
 
-        .status {
-            border: 1px solid #b9c5ab;
-            border-radius: 30px;
-            padding: 10px 18px;
-            color: #46583b;
-            font-size: 13px;
-            margin-top: 20px;
-        }
+      .status {
+        border: 1px solid #b9c5ab;
+        border-radius: 30px;
+        padding: 10px 18px;
+        color: #46583b;
+        font-size: 13px;
+        margin-top: 20px;
+      }
 
-        footer {
-            border-top: 1px solid #d8d8ce;
-            padding-top: 20px;
-            color: #777;
-            font-size: 12px;
-        }
+      footer {
+        border-top: 1px solid #d8d8ce;
+        padding-top: 20px;
+        color: #777;
+        font-size: 12px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
     <header>
-        <strong>sedabn.</strong>
-        <span>Personal space / 001</span>
+      <strong>sedabn.</strong>
+      <span>Personal space / 001</span>
     </header>
 
     <main>
-        <span class="eyebrow">HELLO, WORLD.</span>
+      <span class="eyebrow">HELLO, WORLD.</span>
 
-        <h1>Something new<br>starts here.</h1>
+      <h1>Something new<br />starts here.</h1>
 
-        <p>
-            A little corner of the internet for ideas,
-            experiments and things worth building.
-        </p>
+      <p>A little corner of the internet for ideas, experiments and things worth building.</p>
 
-        <span class="status">● Website is live</span>
+      <!-- New feature -->
+      <p data-testid="environment-label">A new homepage experience.</p>
+
+      <span class="status">● Website is live</span>
     </main>
 
-    <footer>
-        © 2026 sedabn.com
-    </footer>
-</body>
+    <footer>© 2026 sedabn.com</footer>
+  </body>
 </html>
