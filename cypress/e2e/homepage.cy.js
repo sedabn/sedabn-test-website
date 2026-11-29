@@ -11,5 +11,6 @@ describe('Homepage - Smoke Tests', () => {
     cy.get('.status').should('be.visible').and('contain.text', 'Website is live');
 
     cy.get('footer').should('be.visible').and('contain.text', 'sedabn.com');
+    cy.get('[data-testid="environment-label"]').should('be.visible').and('contain.text', 'A new homepage experience.');
   });
 });
