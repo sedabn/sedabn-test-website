@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: website
-          image: sedabn-website:local
-          imagePullPolicy: Never
+          image: ghcr.io/sedabn/sedabn-test-website:main
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
 
