@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pr-demo
+  labels:
+    environment: preview
+    managed-by: automation
