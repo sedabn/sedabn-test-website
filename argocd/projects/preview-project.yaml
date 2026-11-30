@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: sedabn-preview
+  namespace: argocd
+spec:
+  description: Restricted project for ephemeral PR environments
+
+  sourceRepos:
+    - https://github.com/sedabn/sedabn-test-website.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: 'pr-*'
+
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: ''
+      kind: Service
+    - group: apps
+      kind: Deployment
+    - group: networking.k8s.io
+      kind: Ingress
