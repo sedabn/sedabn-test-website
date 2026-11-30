@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: sedabn-previews
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - pullRequest:
+        github:
+          owner: sedabn
+          repo: sedabn-test-website
+          labels:
+            - preview-approved
+
+        filters:
+          - targetBranchMatch: '^main$'
+
+        requeueAfterSeconds: 60
+
+  template:
+    metadata:
+      name: 'preview-{{.number}}'
+      labels:
+        environment: preview
+        pr-number: '{{.number}}'
+
+    spec:
+      project: sedabn-preview
+
+      source:
+        repoURL: https://github.com/sedabn/sedabn-test-website.git
+        targetRevision: main
+        path: k8s/overlays/gitops-preview
+
+        kustomize:
+          namespace: 'pr-{{.number}}'
+
+          patches:
+            - target:
+                kind: Ingress
+                name: sedabn-website
+              patch: |-
+                - op: replace
+                  path: /spec/rules/0/host
+                  value: pr-{{.number}}-{{.branch_slug}}.env.sedabn.com
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'pr-{{.number}}'
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
+
+  syncPolicy:
+    preserveResourcesOnDeletion: false
